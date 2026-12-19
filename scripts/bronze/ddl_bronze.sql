@@ -24,7 +24,7 @@ create table if not exists bronze.crm_prd_info(
 	prd_end_dt date
 );
 
-create table if not exists bronze.sales_details(
+create table if not exists bronze.crm_sales_details(
 	sls_ord_num text,
 	sls_prd_key text,
 	sls_cust_id INT,
@@ -39,7 +39,7 @@ create table if not exists bronze.sales_details(
 create table if not exists bronze.erp_cust_az12(
 	CID text,
 	BDATE date,
-	GEN date
+	GEN text
 );
 
 create table if not exists bronze.erp_loc_a101(
