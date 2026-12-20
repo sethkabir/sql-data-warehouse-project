@@ -1,4 +1,4 @@
---Create table for each source file.
+--Create table for each source file in the bronze layer
 
 -- Befor each table creation adding checks for if table and schema exists or not
 
