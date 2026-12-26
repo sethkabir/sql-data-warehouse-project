@@ -80,3 +80,19 @@ select
 	end as sls_price
 from bronze.crm_sales_details csd;
 
+
+--erp_cust_az12
+insert into silver.erp_cust_az12 (cid, bdate, gen)
+select 
+case when eca.cid like 'NAS%' then substring(eca.cid, 4, length(eca.cid))
+	else eca.cid
+end as cid,
+case when eca.bdate > current_date then null
+	else eca.bdate
+end as bdate,
+case when upper(trim(eca.gen)) in ('F', 'FEMALE') then 'Female'
+	when upper(trim(eca.gen)) in ('M', 'MALE') then 'Male'
+	else 'n/a'
+end as gen
+from bronze.erp_cust_az12 eca;
+
