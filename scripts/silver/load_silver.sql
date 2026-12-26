@@ -96,3 +96,12 @@ case when upper(trim(eca.gen)) in ('F', 'FEMALE') then 'Female'
 end as gen
 from bronze.erp_cust_az12 eca;
 
+--erp_loc_a101 
+insert into silver.erp_loc_a101 (cid, cntry)
+select replace(ela.cid, '-', '') cid, 
+case when trim(ela.cntry) = 'DE' then 'Germany'
+	when trim(ela.cntry) in ('USA', 'US') then 'United States'
+	when trim(ela.cntry) is null or trim(ela.cntry) = '' then 'n/a'
+	else trim(ela.cntry)
+end cntry
+from bronze.erp_loc_a101 ela
