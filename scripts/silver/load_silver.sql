@@ -55,3 +55,28 @@ end as prd_line,
 cpi.prd_start_dt ,
 lead(cpi.prd_start_dt) over (partition by cpi.prd_key order by cpi.prd_start_dt)-1 as prd_end_dt
 from bronze.crm_prd_info cpi;
+
+--crm_sales_details
+insert into silver.crm_sales_details (sls_ord_num, sls_prd_key, sls_cust_id, sls_order_dt, sls_ship_dt, sls_due_dt, sls_sales, sls_quantity, sls_price)
+select 
+	csd.sls_ord_num, 
+	csd.sls_prd_key,
+	csd.sls_cust_id ,
+	case when csd.sls_order_dt = 0 or  length(cast (csd.sls_order_dt as text)) !=8 then null 
+		else cast(cast (csd.sls_order_dt as text) as date)
+	end as sls_order_dt,
+	case when csd.sls_ship_dt = 0 or  length(cast (csd.sls_ship_dt as text)) !=8 then null 
+		else cast(cast (csd.sls_ship_dt as text) as date)
+	end as sls_ship_dt,
+	case when csd.sls_due_dt = 0 or  length(cast (csd.sls_due_dt as text)) !=8 then null 
+		else cast(cast (csd.sls_due_dt as text) as date)
+	end as sls_due_dt,
+	case when csd.sls_sales is null or csd.sls_sales <=0 or csd.sls_sales != csd.sls_quantity * csd.sls_price then csd.sls_quantity * abs(csd.sls_price)
+		else csd.sls_sales
+	end as sls_sales,
+	csd.sls_quantity ,
+	case when csd.sls_price is null or csd.sls_price <=0 then csd.sls_sales / nullif(csd.sls_quantity, 0)
+		else csd.sls_price
+	end as sls_price
+from bronze.crm_sales_details csd;
+
