@@ -105,7 +105,7 @@ begin;
 	truncate table silver.erp_cust_az12;
 	\echo '>> Loading erp_cust_az12' as message;
 	insert into silver.erp_cust_az12 (cid, bdate, gen)
-	select 
+	select l
 	case when eca.cid like 'NAS%' then substring(eca.cid, 4, length(eca.cid))
 		else eca.cid
 	end as cid,
